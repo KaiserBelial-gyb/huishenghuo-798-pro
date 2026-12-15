@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialLayout="@layout/water_widget_4x1"
+    android:maxResizeHeight="110.0dp"
+    android:minHeight="48.0dp"
+    android:minResizeHeight="44.0dp"
+    android:minResizeWidth="220.0dp"
+    android:minWidth="250.0dp"
+    android:previewLayout="@layout/water_widget_4x1"
+    android:resizeMode="horizontal"
+    android:targetCellHeight="1"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

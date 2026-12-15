@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <public type="id" name="water_detail_actions" id="0x7f0914bf" />
+  <public type="id" name="water_reader_root" id="0x7f0914c0" />
+  <public type="id" name="water_ring" id="0x7f0914c1" />
+  <public type="id" name="water_s_dev1" id="0x7f0914c2" />
+  <public type="id" name="water_s_dev2" id="0x7f0914c3" />
+  <public type="id" name="water_s_dev3" id="0x7f0914c4" />
+  <public type="id" name="water_s_name1" id="0x7f0914c5" />
+  <public type="id" name="water_s_name2" id="0x7f0914c6" />
+  <public type="id" name="water_s_name3" id="0x7f0914c7" />
+  <public type="id" name="water_s_status1" id="0x7f0914c8" />
+  <public type="id" name="water_s_status2" id="0x7f0914c9" />
+  <public type="id" name="water_s_status3" id="0x7f0914ca" />
+  <public type="id" name="water_third" id="0x7f0914cb" />
+  <public type="id" name="water_thirdname" id="0x7f0914cc" />
+  <public type="id" name="water_thirdnote" id="0x7f0914cd" />
+  <public type="layout" name="water_widget_4x1" id="0x7f0c0597" />
+  <public type="xml" name="water_provider_4x1" id="0x7f140038" />
+</resources>

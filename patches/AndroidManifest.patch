@@ -1,0 +1,34 @@
+--- AndroidManifest.orig.xml
+
++++ AndroidManifest.xml
+
+@@ -523,7 +523,7 @@
+
+     <uses-permission android:name="oplus.permission.settings.LAUNCH_FOR_EXPORT"/>
+     <uses-permission android:name="freemme.permission.msa.SECURITY_ACCESS"/>
+     <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+-    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="饮水助手·清简" android:largeHeap="true" android:name="campus.water.WaterApp" android:networkSecurityConfig="@xml/network_config" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/AppTheme.White" android:usesCleartextTraffic="true">
++    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="campus.water.WaterApp" android:networkSecurityConfig="@xml/network_config" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/AppTheme.White" android:usesCleartextTraffic="true">
+         <activity android:exported="true" android:name="com.ilife.lib.common.view.activity.SplashActivity" android:screenOrientation="portrait" android:theme="@style/AppTheme.FullScreen">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN"/>
+@@ -1612,11 +1612,17 @@
+
+         </activity>
+         <activity android:excludeFromRecents="true" android:exported="false" android:name="campus.water.Quick" android:theme="@style/AppTheme.Translucent"/>
+         <activity android:exported="false" android:launchMode="singleTop" android:name="campus.water.Reader"/>
+-        <receiver android:exported="false" android:label="饮水助手" android:name="campus.water.WaterWidget">
++        <receiver android:exported="false" android:label="惠生活798 Pro · 4×2" android:name="campus.water.WaterWidget">
+             <intent-filter>
+                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+             </intent-filter>
+             <meta-data android:name="android.appwidget.provider" android:resource="@xml/water_provider"/>
++        </receiver>
++        <receiver android:exported="false" android:label="惠生活798 Pro · 4×1" android:name="campus.water.WaterWidgetSmall">
++            <intent-filter>
++                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
++            </intent-filter>
++            <meta-data android:name="android.appwidget.provider" android:resource="@xml/water_provider_4x1"/>
+         </receiver>
+     </application>
+ </manifest>

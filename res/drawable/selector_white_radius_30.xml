@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#226898d4" />
+                    <corners android:radius="22.0dp" />
+                </shape>
+            </item>
+            <item
+                android:bottom="1.0dp"
+                android:left="0.5dp"
+                android:right="0.5dp"
+                android:top="0.5dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="315"
+                        android:startColor="#eef4faff"
+                        android:endColor="#d6e5f2ff"
+                        android:type="linear" />
+                    <stroke
+                        android:width="1.2dp"
+                        android:color="#e0d6e9ff" />
+                    <corners android:radius="21.5dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#1a6f9ed6" />
+                    <corners android:radius="22.0dp" />
+                </shape>
+            </item>
+            <item
+                android:bottom="1.0dp"
+                android:left="0.5dp"
+                android:right="0.5dp"
+                android:top="0.5dp">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="315"
+                        android:startColor="#dcffffff"
+                        android:endColor="#b8f1f7ff"
+                        android:type="linear" />
+                    <stroke
+                        android:width="1.2dp"
+                        android:color="#f2ffffff" />
+                    <corners android:radius="21.5dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

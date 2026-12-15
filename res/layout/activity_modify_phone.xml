@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/color_F5F6FA" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@mipmap/ic_bg" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.appcompat.widget.Toolbar android:layout_width="match_parent" android:layout_height="?actionBarSize" app:contentInsetEnd="@dimen/dp_0" app:contentInsetStart="@dimen/dp_0">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@id/mIvBack" android:padding="@dimen/dp_10" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@mipmap/ic_black_arrow_left" android:layout_marginStart="@dimen/dp_22" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+                <TextView android:textSize="@dimen/dp_34" android:textStyle="bold" android:textColor="@color/color_363636" android:id="@id/mTvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="修改手机号码" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.appcompat.widget.Toolbar>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                    <LinearLayout android:orientation="vertical" android:background="@mipmap/ic_modify_phone_bg" android:paddingLeft="@dimen/dp_30" android:paddingTop="@dimen/dp_30" android:paddingRight="@dimen/dp_30" android:layout_width="match_parent" android:layout_height="@dimen/dp_243" android:layout_marginLeft="@dimen/dp_30" android:layout_marginRight="@dimen/dp_30" android:layout_marginBottom="@dimen/dp_25" android:layout_marginHorizontal="@dimen/dp_30" android:paddingHorizontal="@dimen/dp_30">
+                        <TextView android:textSize="@dimen/dp_20" android:textColor="@color/color_fd6631" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="                您好，【惠生活798 Pro】目前暂不支持直接变更账号，如有需要请按以下方式操作：" android:lineSpacingMultiplier="1.2" />
+                        <TextView android:textSize="@dimen/dp_20" android:textColor="@color/color_fd6631" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1、将原账号绑定的云卡、洗衣袋等挂失。" />
+                        <TextView android:textSize="@dimen/dp_20" android:textColor="@color/color_fd6631" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2、使用新的手机号登录应用同时绑定之前的云卡、洗衣袋等。" />
+                        <TextView android:textSize="@dimen/dp_20" android:textColor="@color/color_fd6631" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3、如需将原账号下余额转移至新账号,请在下方输入原账号查询商家联系方式。" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="@dimen/dp_30" android:paddingRight="@dimen/dp_30" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dp_25" android:paddingHorizontal="@dimen/dp_30">
+                        <TextView android:textSize="@dimen/dp_30" android:textStyle="bold" android:textColor="@color/color_363636" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="手机号" android:includeFontPadding="false" android:layout_marginEnd="@dimen/dp_30" />
+                        <LinearLayout android:gravity="center_vertical" android:background="@drawable/shape_white_radius_20" android:paddingLeft="@dimen/dp_30" android:paddingRight="@dimen/dp_30" android:layout_width="match_parent" android:layout_height="@dimen/dp_100" android:paddingHorizontal="@dimen/dp_30">
+                            <EditText android:textSize="@dimen/dp_28" android:textColor="@color/color_363636" android:textColorHint="@color/color_ABABAB" android:id="@id/mEtpPhone" android:background="@android:color/transparent" android:layout_width="0.0dp" android:layout_height="match_parent" android:hint="请输入手机号码" android:maxLength="20" android:layout_weight="1.0" android:inputType="phone" android:imeOptions="actionSearch" />
+                            <ImageView android:id="@id/mIvSearch" android:background="@mipmap/ic_search" android:layout_width="@dimen/dp_32" android:layout_height="@dimen/dp_32" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/mClHead" android:background="@drawable/shape_header_radius_35" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/dp_90">
+                        <com.ilife.lib.common.view.widget.RoundedTextView android:id="@id/me_view" android:layout_width="@dimen/dp_8" android:layout_height="@dimen/dp_30" android:layout_marginStart="@dimen/dp_30" app:backgroundColor="@color/color_048BFF" app:bottomLeftRadius="@dimen/dp_4" app:bottomRightRadius="@dimen/dp_4" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:topLeftRadius="@dimen/dp_4" app:topRightRadius="@dimen/dp_4" />
+                        <TextView android:textSize="@dimen/dp_30" android:textStyle="bold" android:textColor="@color/color_363636" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="钱包列表" android:layout_marginStart="@dimen/dp_10" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/me_view" app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <com.ilife.lib.common.view.widget.LMRecyclerView android:orientation="vertical" android:id="@id/mRvEp" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                    <TextView android:textSize="@dimen/dp_18" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_30" android:layout_marginRight="@dimen/dp_30" android:layout_marginBottom="@dimen/dp_30" android:text="*余额转存请首先联系商家管理员后台操作，若无法接通再联系客服协助处理。" android:layout_marginHorizontal="@dimen/dp_30" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/shape_white_top_radius_20" android:paddingBottom="@dimen/dp_32" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/dp_28" android:paddingEnd="@dimen/dp_28"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/dp_32" android:textStyle="bold" android:textColor="@color/color_363636" android:paddingTop="@dimen/dp_30" android:paddingBottom="@dimen/dp_30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="价格说明" android:paddingVertical="@dimen/dp_30" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout android:id="@id/mLlClose" android:paddingTop="@dimen/dp_30" android:paddingBottom="@dimen/dp_30" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingVertical="@dimen/dp_30" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent">
+            <ImageView android:layout_width="@dimen/dp_20" android:layout_height="@dimen/dp_20" android:src="@mipmap/ic_charging_price_close" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/border_f6f6f6" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_363636" android:gravity="center" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="惠生活798 Pro\n价格标准" android:layout_weight="1.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+                <View android:background="@color/color_F6F6F6" android:layout_width="@dimen/dp_2" android:layout_height="match_parent" />
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_989898" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="充电平台制定的常规价格可能与充电站其他渠道展示的价格不一样，此价格仅供用户参考，使用惠生活798 Pro充电平台的实际价格以扫码后费用确认页展示充电费用为准" android:layout_weight="3.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+            </LinearLayout>
+            <View android:background="@color/color_F6F6F6" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_363636" android:gravity="center" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="电费" android:layout_weight="1.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+                <View android:background="@color/color_F6F6F6" android:layout_width="@dimen/dp_2" android:layout_height="match_parent" />
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_989898" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="根据电价政策、场站用电类型及充电峰平谷时段而调整，为电网收取" android:layout_weight="3.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+            </LinearLayout>
+            <View android:background="@color/color_F6F6F6" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_363636" android:gravity="center" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="服务费" android:layout_weight="1.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+                <View android:background="@color/color_F6F6F6" android:layout_width="@dimen/dp_2" android:layout_height="match_parent" />
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_989898" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="包含了站点运营费、设备维护费、人员费用等" android:layout_weight="3.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+            </LinearLayout>
+            <View android:background="@color/color_F6F6F6" android:layout_width="match_parent" android:layout_height="@dimen/dp_2" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_363636" android:gravity="center" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="充电无忧" android:layout_weight="1.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+                <View android:background="@color/color_F6F6F6" android:layout_width="@dimen/dp_2" android:layout_height="match_parent" />
+                <TextView android:textSize="@dimen/dp_24" android:textColor="@color/color_989898" android:paddingLeft="@dimen/dp_20" android:paddingTop="@dimen/dp_15" android:paddingRight="@dimen/dp_20" android:paddingBottom="@dimen/dp_15" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="当前场站拥有6个充电终端，24小时营业，满足您的全天候充电需求。用户普遍反馈充电速度快、桩体干净且支持即插即充。整体充电体验良好，环境整洁，桩数量充足，是您高效充电的理想选择" android:layout_weight="3.0" android:lineSpacingMultiplier="1.1" android:paddingHorizontal="@dimen/dp_20" android:paddingVertical="@dimen/dp_15" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

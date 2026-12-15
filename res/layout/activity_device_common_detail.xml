@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/water_glass_bg">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@mipmap/ic_bg"
+        android:visibility="gone" />
+    <ImageView
+        android:layout_width="@dimen/dp_212"
+        android:layout_height="@dimen/dp_202"
+        android:layout_gravity="right"
+        android:layout_marginTop="@dimen/dp_230"
+        android:layout_marginRight="@dimen/dp_50"
+        android:background="@mipmap/ic_dev_home"
+        android:visibility="gone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:orientation="vertical">
+        <androidx.appcompat.widget.Toolbar
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            app:contentInsetEnd="@dimen/dp_0"
+            app:contentInsetStart="@dimen/dp_0">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <ImageView
+                    android:id="@id/mIvBack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/dp_22"
+                    android:padding="@dimen/dp_10"
+                    android:src="@mipmap/ic_black_arrow_left"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@id/mTvTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="设备详情"
+                    android:textColor="#ff102b4b"
+                    android:textSize="@dimen/dp_34"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.appcompat.widget.Toolbar>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@id/mClRootView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+                <androidx.core.widget.NestedScrollView
+                    android:id="@id/mNsvContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.0dp"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    app:layout_constraintBottom_toTopOf="@id/mDeviceDetailUse"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="16.0dp">
+                        <LinearLayout
+                            android:id="@id/mLlContent1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <include
+                                android:id="@id/mDeviceDetailInfo"
+                                layout="@layout/include_device_detail_info" />
+                            <include
+                                android:id="@id/mDeviceDetailInfoSimple"
+                                layout="@layout/include_device_detail_info_simple" />
+                            <include
+                                android:id="@id/mDeviceDetailPayType"
+                                layout="@layout/include_device_detail_pay_type" />
+                            <include
+                                android:id="@id/mDeviceDetailPaySmall"
+                                layout="@layout/include_device_detail_pay_small"
+                                android:visibility="gone" />
+                            <FrameLayout
+                                android:id="@id/mFlAd"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/dp_25"
+                                android:layout_marginTop="@dimen/dp_15"
+                                android:layout_marginRight="@dimen/dp_25"
+                                android:visibility="gone">
+                                <com.ilife.lib.common.view.widget.ShapedImageView
+                                    android:id="@id/mIvAd"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:adjustViewBounds="true"
+                                    android:maxHeight="@dimen/dp_700"
+                                    android:scaleType="fitCenter"
+                                    app:round_radius="@dimen/dp_25"
+                                    app:shape_mode="round_rect" />
+                            </FrameLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:id="@id/mLlContent2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+                            <com.ilife.module.device.view.widget.DeviceStatusLinearLayout
+                                android:id="@id/mDeviceStatusLl"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/dp_25"
+                                android:layout_marginRight="@dimen/dp_25" />
+                            <LinearLayout
+                                android:id="@id/mLlChargingMode"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_15"
+                                android:orientation="vertical"
+                                android:visibility="gone" />
+                            <LinearLayout
+                                android:id="@id/mLlHairDrier"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_15"
+                                android:orientation="vertical"
+                                android:visibility="gone" />
+                            <LinearLayout
+                                android:id="@id/mLlModeAndGoods"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dp_15"
+                                android:orientation="vertical"
+                                android:visibility="gone" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
+                <TextView
+                    android:id="@id/mTvDislikeAd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/dp_80"
+                    android:background="@drawable/shape_fd9f1e_left_radius_25"
+                    android:drawableTop="@mipmap/ic_dislike_ad"
+                    android:drawableBottom="@mipmap/ic_doubt"
+                    android:drawablePadding="@dimen/dp_10"
+                    android:gravity="center"
+                    android:padding="@dimen/dp_15"
+                    android:text="不\n喜\n欢\n广\n告"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/dp_22"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toTopOf="@id/mDeviceDetailUse"
+                    app:layout_constraintRight_toRightOf="parent" />
+                <include
+                    android:id="@id/mDeviceDetailUse"
+                    layout="@layout/include_device_detail_use" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:id="@id/mNoData"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:drawableTop="@mipmap/ic_no_data"
+                android:drawablePadding="@dimen/dp_20"
+                android:gravity="center"
+                android:textColor="#ff5f7590"
+                android:textSize="@dimen/dp_28"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>
