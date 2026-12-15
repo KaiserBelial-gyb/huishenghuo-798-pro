@@ -43,7 +43,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package IPA
+      - name: Package unsigned and Ad-Hoc signed IPAs
         run: |
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HuiShengHuoPro.app"
           APPEX_PATH="build/DerivedData/Build/Products/Release-iphoneos/HuiShengHuoWidget.appex"
@@ -60,11 +60,29 @@ jobs:
           cp -R "$APP_PATH" Payload/HuiShengHuoPro.app
           find Payload -name "_CodeSignature" -type d -exec rm -rf {} +
 
-          IPA_NAME="HuiShengHuo-798-Pro-iOS-v99.0.2.ipa"
-          zip -qr "dist/$IPA_NAME" Payload
-          shasum -a 256 "dist/$IPA_NAME" | tee "dist/${IPA_NAME}.sha256"
-          ls -lh "dist/$IPA_NAME"
-          unzip -l "dist/$IPA_NAME" | head -n 40
+          UNSIGNED_IPA="HuiShengHuo-798-Pro-iOS-v99.0.2.ipa"
+          zip -qr "dist/$UNSIGNED_IPA" Payload
+          shasum -a 256 "dist/$UNSIGNED_IPA" | tee "dist/${UNSIGNED_IPA}.sha256"
+
+          codesign --force --sign - \
+            --entitlements ios/Widget/HuiShengHuoWidget.entitlements \
+            --generate-entitlement-der \
+            --timestamp=none \
+            Payload/HuiShengHuoPro.app/PlugIns/HuiShengHuoWidget.appex
+
+          codesign --force --sign - \
+            --entitlements ios/App/HuiShengHuoPro.entitlements \
+            --generate-entitlement-der \
+            --timestamp=none \
+            Payload/HuiShengHuoPro.app
+
+          codesign --verify --deep --strict --verbose=2 Payload/HuiShengHuoPro.app
+          codesign -dvv Payload/HuiShengHuoPro.app 2>&1 || true
+
+          SIGNED_IPA="HuiShengHuo-798-Pro-iOS-v99.0.2-adhoc-signed.ipa"
+          zip -qr "dist/$SIGNED_IPA" Payload
+          shasum -a 256 "dist/$SIGNED_IPA" | tee "dist/${SIGNED_IPA}.sha256"
+          ls -lh dist/*.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
@@ -79,5 +97,6 @@ jobs:
           if gh release view v99.0.2 >/dev/null 2>&1; then
             gh release upload v99.0.2 \
               "dist/HuiShengHuo-798-Pro-iOS-v99.0.2.ipa#惠生活798 Pro (iOS).ipa" \
+              "dist/HuiShengHuo-798-Pro-iOS-v99.0.2-adhoc-signed.ipa#惠生活798 Pro (iOS-AdHoc已签名).ipa" \
               --clobber
           fi
