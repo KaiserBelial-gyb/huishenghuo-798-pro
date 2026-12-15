@@ -1,0 +1,83 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode & install XcodeGen
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build unsigned iOS arm64 Release app
+        run: |
+          xcodebuild \
+            -project ios/HuiShengHuoPro.xcodeproj \
+            -scheme HuiShengHuoPro \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HuiShengHuoPro.app"
+          APPEX_PATH="build/DerivedData/Build/Products/Release-iphoneos/HuiShengHuoWidget.appex"
+
+          test -d "$APP_PATH"
+          if [ ! -d "$APP_PATH/PlugIns/HuiShengHuoWidget.appex" ] && [ -d "$APPEX_PATH" ]; then
+            mkdir -p "$APP_PATH/PlugIns"
+            cp -R "$APPEX_PATH" "$APP_PATH/PlugIns/"
+          fi
+          test -d "$APP_PATH/PlugIns/HuiShengHuoWidget.appex"
+
+          rm -rf dist Payload
+          mkdir -p dist Payload
+          cp -R "$APP_PATH" Payload/HuiShengHuoPro.app
+          find Payload -name "_CodeSignature" -type d -exec rm -rf {} +
+
+          IPA_NAME="HuiShengHuo-798-Pro-iOS-v99.0.2.ipa"
+          zip -qr "dist/$IPA_NAME" Payload
+          shasum -a 256 "dist/$IPA_NAME" | tee "dist/${IPA_NAME}.sha256"
+          ls -lh "dist/$IPA_NAME"
+          unzip -l "dist/$IPA_NAME" | head -n 40
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HuiShengHuo-798-Pro-iOS-IPA
+          path: dist/*
+
+      - name: Attach IPA to Release v99.0.2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v99.0.2 >/dev/null 2>&1; then
+            gh release upload v99.0.2 \
+              "dist/HuiShengHuo-798-Pro-iOS-v99.0.2.ipa#惠生活798 Pro (iOS).ipa" \
+              --clobber
+          fi
